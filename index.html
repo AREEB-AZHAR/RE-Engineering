@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Re-Engineering Quiz Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <header class="header glass-panel">
+        <div class="logo">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2 17L12 22L22 17" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2 12L12 17L22 12" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h1>Re-Engineering Quiz Hub</h1>
+        </div>
+        <div class="score-container">
+            <span class="score-label">Score</span>
+            <span class="score-value" id="score-display">0 / 0</span>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="glass-panel text-center active-screen">
+            <h2 class="title-gradient">Master Software Re-Engineering</h2>
+            <p class="subtitle">Test your knowledge with 100 expertly crafted questions covering Maintenance, Legacy Systems, Refactoring, and Requirements.</p>
+            <button id="start-btn" class="primary-btn pulse-anim">Start Quiz</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="glass-panel hidden-screen">
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            
+            <div class="quiz-header">
+                <span class="question-counter" id="question-counter">Question 1 of 100</span>
+                <span class="topic-badge" id="topic-badge">Topic</span>
+            </div>
+
+            <h2 class="question-text" id="question-text">Question text goes here?</h2>
+
+            <div class="options-container" id="options-container">
+                <!-- Options will be injected here via JS -->
+            </div>
+
+            <div class="explanation-box hidden" id="explanation-box">
+                <div class="explanation-header" id="explanation-header">
+                    <span class="explanation-icon" id="explanation-icon"></span>
+                    <span class="explanation-title" id="explanation-title">Correct!</span>
+                </div>
+                <p class="explanation-text" id="explanation-text">Explanation goes here.</p>
+                <button id="next-btn" class="secondary-btn mt-4">Next Question ➔</button>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="glass-panel text-center hidden-screen">
+            <h2 class="title-gradient">Quiz Completed!</h2>
+            <div class="final-score-circle">
+                <svg viewBox="0 0 36 36" class="circular-chart">
+                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <path class="circle" id="score-circle-path" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <text x="18" y="20.35" class="percentage" id="final-percentage">0%</text>
+                </svg>
+            </div>
+            <p class="subtitle mt-4">You scored <strong id="final-score">0</strong> out of <strong id="total-questions">100</strong>.</p>
+            <p id="performance-message" class="performance-message"></p>
+            <button id="restart-btn" class="primary-btn mt-4">Restart Quiz</button>
+        </div>
+    </main>
+
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
